@@ -1,0 +1,71 @@
+<mat-toolbar class="topbar">
+  <button mat-icon-button type="button" (click)="opened.set(!opened())" title="Меню">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <svg class="logo" viewBox="0 0 64 64" aria-label="Drilling Monitor" role="img">
+    <circle cx="32" cy="32" r="30" fill="#0d47a1"/>
+    <path d="M32 8c-7 9-11 16-11 23a11 11 0 0 0 22 0c0-7-4-14-11-23z" fill="#4fc3f7"/>
+    <path d="M22 50h20M27 44h10M32 36v14" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M14 54h36" stroke="#ffca28" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+
+  <span class="brand">Drilling Monitor</span>
+  <span class="spacer"></span>
+
+  @if (auth.isLoggedIn()) {
+    <span class="user">{{ auth.loginName() }} · {{ auth.role() }}</span>
+    <button mat-icon-button type="button" (click)="auth.logout()" title="Выйти">
+      <mat-icon>logout</mat-icon>
+    </button>
+  }
+</mat-toolbar>
+
+<mat-sidenav-container class="layout">
+  <mat-sidenav mode="side" [opened]="opened()" class="sidenav">
+    <mat-nav-list>
+      @if (auth.isLoggedIn()) {
+        <a mat-list-item routerLink="/reports" routerLinkActive="active">
+          <mat-icon matListItemIcon>assessment</mat-icon>
+          <span matListItemTitle>Отчёты</span>
+        </a>
+        <a mat-list-item routerLink="/charts" routerLinkActive="active">
+          <mat-icon matListItemIcon>show_chart</mat-icon>
+          <span matListItemTitle>Графики</span>
+        </a>
+        <a mat-list-item routerLink="/wells" routerLinkActive="active">
+          <mat-icon matListItemIcon>oil_barrel</mat-icon>
+          <span matListItemTitle>Скважины</span>
+        </a>
+        <a mat-list-item routerLink="/measurements" routerLinkActive="active">
+          <mat-icon matListItemIcon>table_chart</mat-icon>
+          <span matListItemTitle>Измерения ГТИ</span>
+        </a>
+        <a mat-list-item routerLink="/forecasts" routerLinkActive="active">
+          <mat-icon matListItemIcon>insights</mat-icon>
+          <span matListItemTitle>Прогнозы</span>
+        </a>
+      } @else {
+        <a mat-list-item routerLink="/login" routerLinkActive="active">
+          <mat-icon matListItemIcon>login</mat-icon>
+          <span matListItemTitle>Вход</span>
+        </a>
+      }
+    </mat-nav-list>
+
+    <div class="menu-note">
+      <div class="muted">Скважина 78929ГБ</div>
+      <div class="muted">Приобское · куст 618</div>
+      <div class="muted">3438–5411 м</div>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content">
+    <main class="page">
+      <router-outlet />
+    </main>
+    <footer class="footer">
+      DrillingMonitorApi · Мониторинг режимных параметров бурения · 2026
+    </footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>

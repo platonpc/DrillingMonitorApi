@@ -18,13 +18,19 @@ public class MeasurementManager
         var query = _db.Measurements.AsNoTracking();
         if (wellId.HasValue)
             query = query.Where(m => m.WellId == wellId.Value);
+
+        var items = await query.OrderBy(m => m.WellId).ThenBy(m => m.Depth).ToListAsync();
+
+        // Фильтр по породе — в памяти: SQLite lower() не работает с кириллицей
         if (!string.IsNullOrWhiteSpace(rock))
         {
-            var rockLower = rock.ToLower();
-            query = query.Where(m => m.DominantRock.ToLower() == rockLower);
+            var value = rock.Trim();
+            items = items
+                .Where(m => string.Equals(m.DominantRock, value, StringComparison.OrdinalIgnoreCase))
+                .ToList();
         }
 
-        return await query.OrderBy(m => m.WellId).ThenBy(m => m.Depth).ToListAsync();
+        return items;
     }
 
     public Task<Measurement?> GetByIdAsync(int id) =>

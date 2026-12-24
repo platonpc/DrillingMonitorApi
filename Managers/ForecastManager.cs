@@ -47,10 +47,11 @@ public class ForecastManager
         if (!await _db.Wells.AnyAsync(w => w.Id == forecast.WellId))
             return OperationResult<Forecast>.BadRequest($"Скважина с Id = {forecast.WellId} не найдена");
 
-        var modelLower = forecast.ModelName.ToLower();
-        if (await _db.Forecasts.AnyAsync(f => f.WellId == forecast.WellId &&
-                                              f.Depth == forecast.Depth &&
-                                              f.ModelName.ToLower() == modelLower))
+        var existingModels = await _db.Forecasts.AsNoTracking()
+            .Where(f => f.WellId == forecast.WellId && f.Depth == forecast.Depth)
+            .Select(f => f.ModelName)
+            .ToListAsync();
+        if (existingModels.Any(name => string.Equals(name, forecast.ModelName, StringComparison.OrdinalIgnoreCase)))
             return OperationResult<Forecast>.Conflict($"Прогноз модели {forecast.ModelName} на глубине {forecast.Depth} м уже существует");
 
         forecast.Source = string.IsNullOrWhiteSpace(forecast.Source) ? "manual" : forecast.Source;
@@ -72,11 +73,11 @@ public class ForecastManager
         if (!await _db.Wells.AnyAsync(w => w.Id == updated.WellId))
             return OperationResult.BadRequest($"Скважина с Id = {updated.WellId} не найдена");
 
-        var modelLower = updated.ModelName.ToLower();
-        if (await _db.Forecasts.AnyAsync(f => f.Id != id &&
-                                              f.WellId == updated.WellId &&
-                                              f.Depth == updated.Depth &&
-                                              f.ModelName.ToLower() == modelLower))
+        var existingModels = await _db.Forecasts.AsNoTracking()
+            .Where(f => f.Id != id && f.WellId == updated.WellId && f.Depth == updated.Depth)
+            .Select(f => f.ModelName)
+            .ToListAsync();
+        if (existingModels.Any(name => string.Equals(name, updated.ModelName, StringComparison.OrdinalIgnoreCase)))
             return OperationResult.Conflict($"Прогноз модели {updated.ModelName} на глубине {updated.Depth} м уже существует");
 
         forecast.WellId = updated.WellId;

@@ -1,0 +1,83 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  background: #0d47a1;
+  color: #fff;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+}
+
+.brand {
+  font-weight: 600;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.user {
+  font-size: 13px;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.layout {
+  flex: 1 1 auto;
+  background: #f4f6fa;
+}
+
+.sidenav {
+  width: 230px;
+  border-right: 1px solid #e3e8ef;
+  background: #fff;
+}
+
+.sidenav a.active {
+  background: #e3f2fd;
+  color: #0d47a1;
+  font-weight: 600;
+}
+
+.menu-note {
+  padding: 16px;
+  margin-top: 16px;
+  border-top: 1px solid #e3e8ef;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.footer {
+  margin-top: auto;
+  padding: 14px 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #5b6575;
+  border-top: 1px solid #e3e8ef;
+  background: #fff;
+}
+
+@media (max-width: 700px) {
+  .brand { font-size: 15px; }
+  .user { display: none; }
+}

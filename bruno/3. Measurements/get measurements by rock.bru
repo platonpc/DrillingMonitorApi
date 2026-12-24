@@ -1,0 +1,21 @@
+meta {
+  name: get measurements by rock
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/measurements?wellId=1&rock=Алевролит
+  body: none
+  auth: none
+}
+
+tests {
+  test("Фильтр по породе: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("572 метра с алевролитом", function() {
+    expect(res.body.length).to.equal(572);
+    expect(res.body.every(m => m.dominantRock === "Алевролит")).to.equal(true);
+  });
+}
