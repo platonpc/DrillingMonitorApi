@@ -1,0 +1,37 @@
+meta {
+  name: post measurement duplicate 3438
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/measurements
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "wellId": 1,
+    "depth": 3438,
+    "pressureAtm": 260,
+    "torqueKNm": 21,
+    "ropMh": 30,
+    "dmk": 2,
+    "mudDensityIn": 1.37,
+    "tempOut": 43.7,
+    "methane": 0.1,
+    "ethane": 0.01,
+    "dominantRock": "Песчаник"
+  }
+}
+
+tests {
+  test("Дубликат глубины 3438: 400", function() {
+    expect(res.status).to.equal(400);
+  });
+}

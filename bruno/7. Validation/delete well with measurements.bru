@@ -1,0 +1,21 @@
+meta {
+  name: delete well with measurements
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/wells/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("Нельзя удалить скважину с измерениями: 409", function() {
+    expect(res.status).to.equal(409);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: post build non-naive
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/forecasts/build?wellId=1&model=Ridge
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("Встроенный расчёт Ridge не поддерживается: 400", function() {
+    expect(res.status).to.equal(400);
+  });
+}

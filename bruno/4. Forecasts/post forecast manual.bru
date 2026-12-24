@@ -1,0 +1,40 @@
+meta {
+  name: post forecast manual
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/forecasts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "wellId": {{newWellId}},
+    "depth": 1001,
+    "modelName": "ManualTest",
+    "predictedTorque": 21.6,
+    "predictedPressure": 261.2,
+    "source": "manual"
+  }
+}
+
+script:post-response {
+  bru.setVar("newForecastId", res.body.id);
+}
+
+tests {
+  test("Создание прогноза: 201", function() {
+    expect(res.status).to.equal(201);
+  });
+  test("Id присвоен", function() {
+    expect(typeof res.body.id).to.equal("number");
+    expect(res.body.modelName).to.equal("ManualTest");
+  });
+}

@@ -1,0 +1,22 @@
+meta {
+  name: get forecasts of test well after cascade
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/forecasts?wellId={{newWellId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Прогнозы тестовой скважины: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Каскадно удалён ManualTest на 1001, остался Naive на 1002", function() {
+    expect(res.body.length).to.equal(1);
+    expect(res.body[0].modelName).to.equal("Naive");
+    expect(res.body[0].depth).to.equal(1002);
+  });
+}

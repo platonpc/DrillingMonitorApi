@@ -1,0 +1,39 @@
+meta {
+  name: post well
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/wells
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "name": "Тестовая скважина",
+    "field": "Приобское",
+    "cluster": "618",
+    "depthFrom": 1000,
+    "depthTo": 1200
+  }
+}
+
+script:post-response {
+  bru.setVar("newWellId", res.body.id);
+}
+
+tests {
+  test("Создание скважины: 201", function() {
+    expect(res.status).to.equal(201);
+  });
+  test("Id присвоен сервером", function() {
+    expect(typeof res.body.id).to.equal("number");
+    expect(res.body.name).to.equal("Тестовая скважина");
+  });
+}

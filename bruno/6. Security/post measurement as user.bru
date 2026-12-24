@@ -1,0 +1,37 @@
+meta {
+  name: post measurement as user
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/measurements
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+body:json {
+  {
+    "wellId": 1,
+    "depth": 6000,
+    "pressureAtm": 260,
+    "torqueKNm": 21,
+    "ropMh": 30,
+    "dmk": 2,
+    "mudDensityIn": 1.37,
+    "tempOut": 43.7,
+    "methane": 0.1,
+    "ethane": 0.01,
+    "dominantRock": "Песчаник"
+  }
+}
+
+tests {
+  test("POST измерения пользователем: 403", function() {
+    expect(res.status).to.equal(403);
+  });
+}

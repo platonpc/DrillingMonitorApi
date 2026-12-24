@@ -1,0 +1,25 @@
+meta {
+  name: get anomalies Ridge
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/reports/anomalies?model=Ridge
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+tests {
+  test("Аномалии Ridge: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Список не пуст", function() {
+    expect(res.body.length > 0).to.equal(true);
+    expect(res.body[0].model).to.equal("Ridge");
+  });
+}

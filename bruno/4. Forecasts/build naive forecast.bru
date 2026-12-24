@@ -1,0 +1,25 @@
+meta {
+  name: build naive forecast
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/forecasts/build?wellId={{newWellId}}&model=Naive&replace=true
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("Встроенный Naive: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Создан один прогноз на 1002", function() {
+    expect(res.body.model).to.equal("Naive");
+    expect(res.body.created).to.equal(1);
+  });
+}

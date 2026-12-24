@@ -1,0 +1,21 @@
+meta {
+  name: get created measurement
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/measurements/{{newMeasurementId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Созданное измерение: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Поля совпадают", function() {
+    expect(res.body.dominantRock).to.equal("Песчаник");
+    expect(res.body.pressureAtm).to.equal(260.5);
+  });
+}

@@ -1,0 +1,20 @@
+meta {
+  name: get measurements unknown well
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/measurements?wellId=999
+  body: none
+  auth: none
+}
+
+tests {
+  test("Фильтр по несуществующей скважине: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Список пуст", function() {
+    expect(res.body.length).to.equal(0);
+  });
+}

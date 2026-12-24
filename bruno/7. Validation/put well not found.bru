@@ -1,0 +1,31 @@
+meta {
+  name: put well not found
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/api/wells/999
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "name": "Нет такой",
+    "field": "Приобское",
+    "cluster": "618",
+    "depthFrom": 1000,
+    "depthTo": 1200
+  }
+}
+
+tests {
+  test("PUT несуществующей скважины: 404", function() {
+    expect(res.status).to.equal(404);
+  });
+}

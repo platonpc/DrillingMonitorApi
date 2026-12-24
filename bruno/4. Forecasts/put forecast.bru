@@ -1,0 +1,32 @@
+meta {
+  name: put forecast
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/forecasts/{{newForecastId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "wellId": {{newWellId}},
+    "depth": 1001,
+    "modelName": "ManualTest",
+    "predictedTorque": 21.7,
+    "predictedPressure": 260.9,
+    "source": "manual"
+  }
+}
+
+tests {
+  test("Изменение прогноза: 204", function() {
+    expect(res.status).to.equal(204);
+  });
+}

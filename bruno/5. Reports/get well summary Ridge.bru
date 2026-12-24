@@ -1,0 +1,26 @@
+meta {
+  name: get well summary Ridge
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/reports/wells/1/summary?model=Ridge
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+tests {
+  test("Сводка по скважине: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("1974 измерения и две породы", function() {
+    expect(res.body.measurementCount).to.equal(1974);
+    expect(res.body.byRock.length).to.equal(2);
+    expect(res.body.anomalies > 0).to.equal(true);
+  });
+}

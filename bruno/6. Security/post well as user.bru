@@ -1,0 +1,31 @@
+meta {
+  name: post well as user
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/wells
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+body:json {
+  {
+    "name": "Нельзя",
+    "field": "Приобское",
+    "cluster": "1",
+    "depthFrom": 100,
+    "depthTo": 200
+  }
+}
+
+tests {
+  test("POST скважины пользователем: 403", function() {
+    expect(res.status).to.equal(403);
+  });
+}

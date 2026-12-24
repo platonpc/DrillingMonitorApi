@@ -1,0 +1,39 @@
+meta {
+  name: get models quality
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/reports/models/quality?from=5190&to=5411
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+tests {
+  test("Качество моделей: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Семь моделей по 222 точки", function() {
+    expect(res.body.length).to.equal(7);
+    expect(res.body.every(m => m.points === 222)).to.equal(true);
+  });
+  test("Ridge воспроизводит цифры работы", function() {
+    const ridge = res.body.find(m => m.model === "Ridge");
+    expect(ridge).to.not.equal(undefined);
+    expect(Math.abs(ridge.torque.mae - 0.29) < 0.002).to.equal(true);
+    expect(Math.abs(ridge.pressure.mae - 1.367) < 0.002).to.equal(true);
+  });
+  test("SVR, XGBoost и Naive на месте", function() {
+    const svr = res.body.find(m => m.model === "SVR");
+    const xgb = res.body.find(m => m.model === "XGBoost");
+    const naive = res.body.find(m => m.model === "Naive");
+    expect(Math.abs(svr.torque.mae - 0.25) < 0.002).to.equal(true);
+    expect(Math.abs(xgb.torque.mae - 0.25) < 0.002).to.equal(true);
+    expect(Math.abs(naive.torque.mae - 0.321) < 0.002).to.equal(true);
+  });
+}

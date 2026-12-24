@@ -1,0 +1,36 @@
+meta {
+  name: post forecast second
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/forecasts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "wellId": {{newWellId}},
+    "depth": 1005,
+    "modelName": "TempForDelete",
+    "predictedTorque": 20.5,
+    "predictedPressure": 250.0,
+    "source": "manual"
+  }
+}
+
+script:post-response {
+  bru.setVar("tempForecastId", res.body.id);
+}
+
+tests {
+  test("Второй прогноз: 201", function() {
+    expect(res.status).to.equal(201);
+  });
+}

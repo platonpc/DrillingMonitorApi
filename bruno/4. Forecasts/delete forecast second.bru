@@ -1,0 +1,21 @@
+meta {
+  name: delete forecast second
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/api/forecasts/{{tempForecastId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("Удаление прогноза: 204", function() {
+    expect(res.status).to.equal(204);
+  });
+}

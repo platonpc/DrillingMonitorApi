@@ -1,0 +1,17 @@
+meta {
+  name: get reports without token
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/reports/models/quality
+  body: none
+  auth: none
+}
+
+tests {
+  test("Отчёт без токена: 401", function() {
+    expect(res.status).to.equal(401);
+  });
+}

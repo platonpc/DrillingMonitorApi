@@ -1,0 +1,21 @@
+meta {
+  name: get forecasts of test well
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/forecasts?wellId={{newWellId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Прогнозы тестовой скважины: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Ручной и Naive", function() {
+    expect(res.body.length).to.equal(2);
+    expect(res.body.some(f => f.modelName === "Naive" && f.depth === 1002)).to.equal(true);
+  });
+}

@@ -1,0 +1,40 @@
+meta {
+  name: post measurement invalid
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/measurements
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "wellId": 1,
+    "depth": 6000,
+    "pressureAtm": -5,
+    "torqueKNm": -1,
+    "ropMh": 0,
+    "dmk": 0,
+    "mudDensityIn": 0,
+    "tempOut": 0,
+    "methane": -1,
+    "ethane": -1,
+    "dominantRock": ""
+  }
+}
+
+tests {
+  test("Невалидное измерение: 400", function() {
+    expect(res.status).to.equal(400);
+  });
+  test("Несколько ошибок в списке", function() {
+    expect(res.body.length > 1).to.equal(true);
+  });
+}

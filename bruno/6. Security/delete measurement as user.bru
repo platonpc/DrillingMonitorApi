@@ -1,0 +1,21 @@
+meta {
+  name: delete measurement as user
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/api/measurements/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+tests {
+  test("DELETE измерения пользователем: 403", function() {
+    expect(res.status).to.equal(403);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: get reports with user token
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/reports/models/quality
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+tests {
+  test("Отчёт пользователю разрешён: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+}

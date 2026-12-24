@@ -1,0 +1,21 @@
+meta {
+  name: get wells
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/wells
+  body: none
+  auth: none
+}
+
+tests {
+  test("Список скважин: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Есть скважина 78929ГБ", function() {
+    expect(res.body.length >= 1).to.equal(true);
+    expect(res.body[0].name).to.equal("78929ГБ");
+  });
+}

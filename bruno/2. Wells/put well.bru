@@ -1,0 +1,31 @@
+meta {
+  name: put well
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/api/wells/{{newWellId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "name": "Тестовая скважина (изм.)",
+    "field": "Приобское",
+    "cluster": "618",
+    "depthFrom": 1000,
+    "depthTo": 1250
+  }
+}
+
+tests {
+  test("Изменение скважины: 204", function() {
+    expect(res.status).to.equal(204);
+  });
+}

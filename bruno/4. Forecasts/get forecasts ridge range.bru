@@ -1,0 +1,22 @@
+meta {
+  name: get forecasts ridge range
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/forecasts?wellId=1&model=Ridge&from=5190&to=5195
+  body: none
+  auth: none
+}
+
+tests {
+  test("Прогнозы Ridge: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Шесть метров 5190–5195", function() {
+    expect(res.body.length).to.equal(6);
+    expect(res.body[0].modelName).to.equal("Ridge");
+    expect(res.body[0].depth).to.equal(5190);
+  });
+}

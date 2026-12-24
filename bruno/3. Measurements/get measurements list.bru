@@ -1,0 +1,20 @@
+meta {
+  name: get measurements list
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/measurements?wellId=1
+  body: none
+  auth: none
+}
+
+tests {
+  test("Список измерений: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("1974 метра", function() {
+    expect(res.body.length).to.equal(1974);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: delete test measurement
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{baseUrl}}/api/measurements/{{newMeasurementId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("Удаление тестового измерения: 204", function() {
+    expect(res.status).to.equal(204);
+  });
+}

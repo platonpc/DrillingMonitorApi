@@ -1,0 +1,32 @@
+meta {
+  name: post forecast duplicate
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/forecasts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "wellId": {{newWellId}},
+    "depth": 1001,
+    "modelName": "ManualTest",
+    "predictedTorque": 21.7,
+    "predictedPressure": 260.9,
+    "source": "manual"
+  }
+}
+
+tests {
+  test("Дубликат прогноза: 409", function() {
+    expect(res.status).to.equal(409);
+  });
+}

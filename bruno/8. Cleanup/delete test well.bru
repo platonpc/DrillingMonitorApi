@@ -1,0 +1,21 @@
+meta {
+  name: delete test well
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/wells/{{newWellId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("Удаление тестовой скважины: 204", function() {
+    expect(res.status).to.equal(204);
+  });
+}

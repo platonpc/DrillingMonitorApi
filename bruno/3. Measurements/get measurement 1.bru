@@ -1,0 +1,21 @@
+meta {
+  name: get measurement 1
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/measurements/1
+  body: none
+  auth: none
+}
+
+tests {
+  test("Измерение 1: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Глубина 3438 и порода", function() {
+    expect(res.body.depth).to.equal(3438);
+    expect(res.body.dominantRock.length > 0).to.equal(true);
+  });
+}

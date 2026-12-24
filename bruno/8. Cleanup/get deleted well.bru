@@ -1,0 +1,17 @@
+meta {
+  name: get deleted well
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/wells/{{newWellId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Скважины больше нет: 404", function() {
+    expect(res.status).to.equal(404);
+  });
+}

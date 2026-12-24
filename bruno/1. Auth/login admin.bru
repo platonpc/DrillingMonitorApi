@@ -1,0 +1,33 @@
+meta {
+  name: login admin
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "login": "admin",
+    "password": "admin"
+  }
+}
+
+script:post-response {
+  bru.setVar("adminToken", res.body.token);
+}
+
+tests {
+  test("Вход админа: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Роль admin и есть токен", function() {
+    expect(res.body.role).to.equal("admin");
+    expect(typeof res.body.token).to.equal("string");
+    expect(res.body.token.length > 20).to.equal(true);
+  });
+}

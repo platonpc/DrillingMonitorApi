@@ -1,0 +1,17 @@
+meta {
+  name: get well not found
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/wells/999
+  body: none
+  auth: none
+}
+
+tests {
+  test("Несуществующая скважина: 404", function() {
+    expect(res.status).to.equal(404);
+  });
+}

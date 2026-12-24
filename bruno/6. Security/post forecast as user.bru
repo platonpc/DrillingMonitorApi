@@ -1,0 +1,32 @@
+meta {
+  name: post forecast as user
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/forecasts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+body:json {
+  {
+    "wellId": 1,
+    "depth": 6000,
+    "modelName": "Forbidden",
+    "predictedTorque": 21,
+    "predictedPressure": 260,
+    "source": "manual"
+  }
+}
+
+tests {
+  test("POST прогноза пользователем: 403", function() {
+    expect(res.status).to.equal(403);
+  });
+}

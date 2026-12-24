@@ -1,0 +1,32 @@
+meta {
+  name: login user
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "login": "user",
+    "password": "user"
+  }
+}
+
+script:post-response {
+  bru.setVar("userToken", res.body.token);
+}
+
+tests {
+  test("Вход пользователя: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Роль user и есть токен", function() {
+    expect(res.body.role).to.equal("user");
+    expect(typeof res.body.token).to.equal("string");
+  });
+}

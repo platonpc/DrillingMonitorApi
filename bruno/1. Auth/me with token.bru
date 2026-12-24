@@ -1,0 +1,25 @@
+meta {
+  name: me with token
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+tests {
+  test("me: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Данные из токена", function() {
+    expect(res.body.login).to.equal("user");
+    expect(res.body.role).to.equal("user");
+  });
+}

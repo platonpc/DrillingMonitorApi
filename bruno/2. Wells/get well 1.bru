@@ -1,0 +1,21 @@
+meta {
+  name: get well 1
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/wells/1
+  body: none
+  auth: none
+}
+
+tests {
+  test("Скважина 1: 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("Поля скважины", function() {
+    expect(res.body.field).to.equal("Приобское");
+    expect(res.body.depthTo).to.equal(5411);
+  });
+}
